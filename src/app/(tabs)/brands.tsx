@@ -2,14 +2,19 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { FlatList, StyleSheet, TextInput, View } from 'react-native';
 
-import { BrandCard } from '@/components/brand-card';
-import { Checkbox } from '@/components/checkbox';
-import { FilterChips } from '@/components/filter-chips';
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import { MOCK_BRANDS } from '@/data/brands';
-import { useTheme } from '@/hooks/use-theme';
-import { ALL, brandCategoryOptions, brandCountryOptions, filterBrands } from '@/lib/brand';
+import { BrandCard } from '@/features/brands/components/brand-card';
+import { Checkbox } from '@/shared/ui/checkbox';
+import { FilterChips } from '@/shared/ui/filter-chips';
+import { ThemedText } from '@/shared/ui/themed-text';
+import { Spacing } from '@/shared/theme';
+import { MOCK_BRANDS } from '@/features/brands/mock-data';
+import { useTheme } from '@/shared/hooks/use-theme';
+import {
+  ALL,
+  brandCategoryOptions,
+  brandCountryOptions,
+  filterBrands,
+} from '@/features/brands/utils';
 
 const CATEGORY_OPTIONS = brandCategoryOptions(MOCK_BRANDS);
 const COUNTRY_OPTIONS = brandCountryOptions(MOCK_BRANDS);

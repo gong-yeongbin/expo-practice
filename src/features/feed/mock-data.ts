@@ -1,0 +1,66 @@
+import type { ActivityFeed } from '@/features/feed/types';
+
+// 연습용 목 데이터. 사용자 이름은 가상이고, slug 는 협업·브랜드 목 데이터와 맞춘다.
+// 최신 항목이 앞에 온다.
+export const MOCK_FEED: ActivityFeed[] = [
+  {
+    id: 6,
+    activityType: 'collabsApplication',
+    triggerType: 'create',
+    sourceTitle: 'Korean BBQ Dinner for Two at Sutbul House, Mapo',
+    sourceMediaUrl: null,
+    sourceUrlSlug: 'korean-bbq-dinner-at-sutbul-house',
+    metaData: { username: 'mina.travels' },
+    createdAt: '2026-12-22T05:59:30.000Z',
+  },
+  {
+    id: 5,
+    activityType: 'collaboration',
+    triggerType: 'create',
+    sourceTitle: 'Korean BBQ Dinner for Two at Sutbul House, Mapo',
+    sourceMediaUrl: null,
+    sourceUrlSlug: 'korean-bbq-dinner-at-sutbul-house',
+    metaData: {},
+    createdAt: '2026-12-22T05:28:00.000Z',
+  },
+  {
+    id: 4,
+    activityType: 'brand',
+    triggerType: 'create',
+    sourceTitle: 'Glow Ritual',
+    sourceMediaUrl: null,
+    sourceUrlSlug: 'glow-ritual',
+    metaData: { name: 'Glow Ritual' },
+    createdAt: '2026-12-22T04:50:00.000Z',
+  },
+  {
+    id: 3,
+    activityType: 'creator',
+    triggerType: 'create',
+    sourceTitle: 'jun.eats',
+    sourceMediaUrl: null,
+    sourceUrlSlug: 'jun.eats',
+    metaData: { username: 'jun.eats' },
+    createdAt: '2026-12-22T03:10:00.000Z',
+  },
+  {
+    id: 2,
+    activityType: 'collabsApplication',
+    triggerType: 'create',
+    sourceTitle: 'Personal Color Analysis at Lumi Studio, Seongsu',
+    sourceMediaUrl: null,
+    sourceUrlSlug: 'personal-color-analysis-at-lumi-studio',
+    metaData: { username: 'hana.beauty' },
+    createdAt: '2026-12-22T02:40:00.000Z',
+  },
+  {
+    id: 1,
+    activityType: 'collaboration',
+    triggerType: 'create',
+    sourceTitle: '1:1 Body Conditioning Care at Move Studio, Suwon',
+    sourceMediaUrl: null,
+    sourceUrlSlug: 'body-conditioning-at-move-studio',
+    metaData: {},
+    createdAt: '2026-12-21T09:00:00.000Z',
+  },
+];

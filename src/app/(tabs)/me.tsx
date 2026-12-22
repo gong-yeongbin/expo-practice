@@ -2,13 +2,13 @@ import { type Href, Link } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
-import { ProgressBar } from '@/components/progress-bar';
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import { MOCK_ME } from '@/data/me';
-import { useTheme } from '@/hooks/use-theme';
-import { getCompletionPercent } from '@/lib/profile';
-import { useProfile } from '@/state/profile-context';
+import { ProgressBar } from '@/shared/ui/progress-bar';
+import { ThemedText } from '@/shared/ui/themed-text';
+import { Spacing } from '@/shared/theme';
+import { MOCK_ME } from '@/features/profile/mock-data';
+import { useTheme } from '@/shared/hooks/use-theme';
+import { getCompletionPercent } from '@/features/profile/utils';
+import { useProfile } from '@/features/profile/context';
 
 // PWA 메뉴 중 이 앱에서 만든 화면만 둔다.
 const MENU: { label: string; href: Href }[] = [

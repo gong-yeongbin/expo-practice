@@ -1,9 +1,9 @@
 import { Stack } from 'expo-router/stack';
 import { useState } from 'react';
 
-import { ProfileForm } from '@/components/profile-form';
-import { normalizeHandle } from '@/lib/profile';
-import { useProfile } from '@/state/profile-context';
+import { ProfileForm } from '@/features/profile/components/profile-form';
+import { normalizeHandle } from '@/features/profile/utils';
+import { useProfile } from '@/features/profile/context';
 
 export default function ProfileSettingScreen() {
   const { profile, saveProfile } = useProfile();

@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router/js-tabs';
 
-import { AppHeader } from '@/components/app-header';
-import { TabBar } from '@/components/tab-bar';
+import { AppHeader } from '@/shared/layout/app-header';
+import { TabBar } from '@/shared/layout/tab-bar';
 
 export default function TabLayout() {
   return (

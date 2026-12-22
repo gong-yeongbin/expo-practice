@@ -8,17 +8,17 @@ import {
   View,
 } from 'react-native';
 
-import { BrandCard } from '@/components/brand-card';
-import { CollabCard } from '@/components/collab-card';
-import { FeedItem } from '@/components/feed-item';
-import { SectionHeader } from '@/components/section-header';
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import { MOCK_BRANDS } from '@/data/brands';
-import { MOCK_COLLABS } from '@/data/collabs';
-import { MOCK_FEED } from '@/data/feed';
-import { useTheme } from '@/hooks/use-theme';
-import { filterCollabs } from '@/lib/collab';
+import { BrandCard } from '@/features/brands/components/brand-card';
+import { CollabCard } from '@/features/collabs/components/collab-card';
+import { FeedItem } from '@/features/feed/components/feed-item';
+import { SectionHeader } from '@/shared/ui/section-header';
+import { ThemedText } from '@/shared/ui/themed-text';
+import { Spacing } from '@/shared/theme';
+import { MOCK_BRANDS } from '@/features/brands/mock-data';
+import { MOCK_COLLABS } from '@/features/collabs/mock-data';
+import { MOCK_FEED } from '@/features/feed/mock-data';
+import { useTheme } from '@/shared/hooks/use-theme';
+import { filterCollabs } from '@/features/collabs/utils';
 
 const PREVIEW_COUNT = { collabs: 4, feed: 2, brands: 4 };
 

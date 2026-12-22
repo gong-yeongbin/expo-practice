@@ -2,9 +2,9 @@ import { Link } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { StyleSheet, View } from 'react-native';
 
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { ThemedText } from '@/shared/ui/themed-text';
+import { Spacing } from '@/shared/theme';
+import { useTheme } from '@/shared/hooks/use-theme';
 
 // 신청 흐름이 아직 없어서 신청한 협업이 없는 빈 상태만 보여준다.
 export default function MyCollabsScreen() {

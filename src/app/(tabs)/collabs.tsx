@@ -2,14 +2,14 @@ import { Link } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
-import { CollabCard } from '@/components/collab-card';
-import { FilterChips } from '@/components/filter-chips';
-import { SectionHeader } from '@/components/section-header';
-import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
-import { MOCK_COLLABS } from '@/data/collabs';
-import { useTheme } from '@/hooks/use-theme';
-import { COLLAB_FILTERS, type CollabFilterKey, filterCollabs } from '@/lib/collab';
+import { CollabCard } from '@/features/collabs/components/collab-card';
+import { FilterChips } from '@/shared/ui/filter-chips';
+import { SectionHeader } from '@/shared/ui/section-header';
+import { ThemedText } from '@/shared/ui/themed-text';
+import { Spacing } from '@/shared/theme';
+import { MOCK_COLLABS } from '@/features/collabs/mock-data';
+import { useTheme } from '@/shared/hooks/use-theme';
+import { COLLAB_FILTERS, type CollabFilterKey, filterCollabs } from '@/features/collabs/utils';
 
 export default function CollabsScreen() {
   const theme = useTheme();

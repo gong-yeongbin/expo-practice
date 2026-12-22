@@ -1,15 +1,15 @@
 import { useState } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 
-import { FeedItem } from '@/components/feed-item';
-import { PostComposer } from '@/components/post-composer';
-import { PostItem } from '@/components/post-item';
-import { Spacing } from '@/constants/theme';
-import { MOCK_FEED } from '@/data/feed';
-import { MOCK_ME } from '@/data/me';
-import { useTheme } from '@/hooks/use-theme';
-import { feedEntryKey, mergeFeed } from '@/lib/feed';
-import type { UserPost } from '@/types/feed';
+import { FeedItem } from '@/features/feed/components/feed-item';
+import { PostComposer } from '@/features/feed/components/post-composer';
+import { PostItem } from '@/features/feed/components/post-item';
+import { Spacing } from '@/shared/theme';
+import { MOCK_FEED } from '@/features/feed/mock-data';
+import { MOCK_ME } from '@/features/profile/mock-data';
+import { useTheme } from '@/shared/hooks/use-theme';
+import { feedEntryKey, mergeFeed } from '@/features/feed/utils';
+import type { UserPost } from '@/features/feed/types';
 
 export default function FeedScreen() {
   const theme = useTheme();
