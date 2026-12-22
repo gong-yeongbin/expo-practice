@@ -4,6 +4,7 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { CollabCard } from '@/components/collab-card';
 import { FilterChips } from '@/components/filter-chips';
+import { SectionHeader } from '@/components/section-header';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { MOCK_COLLABS } from '@/data/collabs';
@@ -32,10 +33,7 @@ export default function CollabsScreen() {
       ListHeaderComponent={
         <View style={styles.header}>
           <View style={styles.titleBlock}>
-            <ThemedText style={styles.eyebrow} themeColor="textSecondary">
-              FIND YOUR NEXT PARTNERSHIP
-            </ThemedText>
-            <ThemedText style={styles.title}>Explore collabs</ThemedText>
+            <SectionHeader eyebrow="Find your next partnership" title="Explore collabs" large />
           </View>
           <FilterChips chips={COLLAB_FILTERS} selected={filter} onSelect={setFilter} />
         </View>
@@ -60,17 +58,6 @@ const styles = StyleSheet.create({
   },
   titleBlock: {
     paddingHorizontal: Spacing.three,
-    gap: Spacing.one,
-  },
-  eyebrow: {
-    fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 1.5,
-  },
-  title: {
-    fontSize: 32,
-    lineHeight: 40,
-    fontWeight: 700,
   },
   item: {
     paddingHorizontal: Spacing.three,
