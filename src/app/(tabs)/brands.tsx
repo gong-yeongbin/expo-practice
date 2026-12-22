@@ -1,5 +1,123 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { SymbolView } from 'expo-symbols';
+import { useState } from 'react';
+import { FlatList, StyleSheet, TextInput, View } from 'react-native';
+
+import { BrandCard } from '@/components/brand-card';
+import { Checkbox } from '@/components/checkbox';
+import { FilterChips } from '@/components/filter-chips';
+import { ThemedText } from '@/components/themed-text';
+import { Spacing } from '@/constants/theme';
+import { MOCK_BRANDS } from '@/data/brands';
+import { useTheme } from '@/hooks/use-theme';
+import { ALL, brandCategoryOptions, brandCountryOptions, filterBrands } from '@/lib/brand';
+
+const CATEGORY_OPTIONS = brandCategoryOptions(MOCK_BRANDS);
+const COUNTRY_OPTIONS = brandCountryOptions(MOCK_BRANDS);
 
 export default function BrandsScreen() {
-  return <PlaceholderScreen title="Brands" />;
+  const theme = useTheme();
+  const [query, setQuery] = useState('');
+  const [activeOnly, setActiveOnly] = useState(false);
+  const [category, setCategory] = useState(ALL);
+  const [country, setCountry] = useState(ALL);
+
+  const brands = filterBrands(MOCK_BRANDS, { query, activeOnly, category, country });
+
+  return (
+    <FlatList
+      style={{ backgroundColor: theme.background }}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+      data={brands}
+      keyExtractor={(item) => item.slug}
+      renderItem={({ item }) => (
+        <View style={styles.item}>
+          <BrandCard brand={item} />
+        </View>
+      )}
+      ListHeaderComponent={
+        <View style={styles.header}>
+          <View style={styles.padded}>
+            <ThemedText style={styles.title}>Brand Discovery</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              Explore brands looking for creators. Express interest to get matched.
+            </ThemedText>
+          </View>
+
+          <View style={[styles.padded, styles.controls]}>
+            <View style={[styles.search, { borderColor: theme.border }]}>
+              <SymbolView
+                name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }}
+                size={16}
+                tintColor={theme.textSecondary}
+              />
+              <TextInput
+                value={query}
+                onChangeText={setQuery}
+                placeholder="Search brands, industries..."
+                placeholderTextColor={theme.textSecondary}
+                accessibilityLabel="Search brands"
+                autoCapitalize="none"
+                autoCorrect={false}
+                style={[styles.searchInput, { color: theme.text }]}
+              />
+            </View>
+            <Checkbox label="Active collab" checked={activeOnly} onChange={setActiveOnly} />
+          </View>
+
+          <FilterChips chips={CATEGORY_OPTIONS} selected={category} onSelect={setCategory} />
+          <FilterChips chips={COUNTRY_OPTIONS} selected={country} onSelect={setCountry} />
+        </View>
+      }
+      ListEmptyComponent={
+        <ThemedText style={styles.empty} themeColor="textSecondary">
+          No brands match your filters.
+        </ThemedText>
+      }
+    />
+  );
 }
+
+const styles = StyleSheet.create({
+  content: {
+    paddingBottom: Spacing.five,
+  },
+  header: {
+    gap: Spacing.three,
+    paddingTop: Spacing.four,
+    paddingBottom: Spacing.three,
+  },
+  padded: {
+    paddingHorizontal: Spacing.three,
+    gap: Spacing.one,
+  },
+  title: {
+    fontSize: 32,
+    lineHeight: 40,
+    fontWeight: 700,
+  },
+  controls: {
+    gap: Spacing.three,
+  },
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    height: 44,
+    paddingHorizontal: Spacing.three,
+    borderWidth: 1,
+    borderRadius: 12,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+  },
+  item: {
+    paddingHorizontal: Spacing.three,
+    paddingBottom: Spacing.three,
+  },
+  empty: {
+    textAlign: 'center',
+    paddingVertical: Spacing.five,
+  },
+});
