@@ -52,3 +52,6 @@ _workspace/
 # IDE
 .vscode/
 .idea/
+
+# Playwright MCP
+.playwright-mcp/
