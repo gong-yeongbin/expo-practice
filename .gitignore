@@ -41,3 +41,14 @@ example
 # generated native folders
 /ios
 /android
+
+# jest
+coverage/
+
+# claude
+.claude/settings.local.json
+_workspace/
+
+# IDE
+.vscode/
+.idea/
