@@ -1,5 +1,6 @@
+import { Link } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { CollabCard } from '@/components/collab-card';
 import { FilterChips } from '@/components/filter-chips';
@@ -22,9 +23,11 @@ export default function CollabsScreen() {
       data={collabs}
       keyExtractor={(item) => item.documentId}
       renderItem={({ item }) => (
-        <View style={styles.item}>
-          <CollabCard collab={item} now={now} />
-        </View>
+        <Link href={{ pathname: '/collabs/[slug]', params: { slug: item.slug } }} asChild>
+          <Pressable style={styles.item} accessibilityRole="link" accessibilityLabel={item.title}>
+            <CollabCard collab={item} now={now} />
+          </Pressable>
+        </Link>
       )}
       ListHeaderComponent={
         <View style={styles.header}>

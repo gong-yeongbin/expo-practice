@@ -1,4 +1,4 @@
-import type { Collab } from '@/types/collab';
+import type { Collab, DayOfWeek, OpeningHour, Reward } from '@/types/collab';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -104,4 +104,65 @@ export function formatCount(count: number): string {
     return `${(count / 1000).toFixed(1)}K`;
   }
   return String(count);
+}
+
+export function countryName(code: string): string {
+  return COUNTRY_NAMES[code] ?? code;
+}
+
+const PLATFORM_NAMES: Record<string, string> = {
+  instagram: 'Instagram',
+  tiktok: 'TikTok',
+  youtube: 'YouTube',
+};
+
+export function platformName(platform: string): string {
+  return PLATFORM_NAMES[platform] ?? platform;
+}
+
+// "60,000" + "KRW" → "60,000 KRW", 가격이 없으면 null
+export function formatRewardValue(reward: Reward): string | null {
+  if (!reward.value_price) {
+    return null;
+  }
+  return reward.value_currency
+    ? `${reward.value_price} ${reward.value_currency}`
+    : reward.value_price;
+}
+
+// "1000" → "Minimum 1,000 followers required"
+export function formatMinFollowers(minFollowers: string | null): string | null {
+  const count = Number(minFollowers);
+  if (!minFollowers || Number.isNaN(count) || count <= 0) {
+    return null;
+  }
+  return `Minimum ${count.toLocaleString('en-US')} followers required`;
+}
+
+const DAYS: { key: DayOfWeek; label: string }[] = [
+  { key: 'monday', label: 'Mon' },
+  { key: 'tuesday', label: 'Tue' },
+  { key: 'wednesday', label: 'Wed' },
+  { key: 'thursday', label: 'Thu' },
+  { key: 'friday', label: 'Fri' },
+  { key: 'saturday', label: 'Sat' },
+  { key: 'sunday', label: 'Sun' },
+];
+
+// "11:00:00" → "11:00"
+function trimSeconds(time: string) {
+  return time.slice(0, 5);
+}
+
+// 영업시간 목록을 요일별 시간대로 묶는다. 시간대가 없는 요일은 빠진다.
+export function groupOpeningHours(
+  openingHours: OpeningHour[],
+): { day: string; ranges: string[] }[] {
+  return DAYS.map(({ key, label }) => ({
+    day: label,
+    ranges: openingHours
+      .filter((hour) => hour.day_of_week.includes(key))
+      .sort((a, b) => a.opening_hour.localeCompare(b.opening_hour))
+      .map((hour) => `${trimSeconds(hour.opening_hour)} – ${trimSeconds(hour.closing_hour)}`),
+  })).filter((day) => day.ranges.length > 0);
 }
