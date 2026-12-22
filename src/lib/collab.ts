@@ -106,6 +106,10 @@ export function formatCount(count: number): string {
   return String(count);
 }
 
+export function languageName(code: string): string {
+  return LANGUAGE_NAMES[code] ?? code;
+}
+
 export function countryName(code: string): string {
   return COUNTRY_NAMES[code] ?? code;
 }
