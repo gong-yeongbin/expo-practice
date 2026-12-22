@@ -1,6 +1,6 @@
 import type { Href } from 'expo-router';
 
-import type { ActivityFeed } from '@/types/feed';
+import type { ActivityFeed, FeedEntry, UserPost } from '@/types/feed';
 
 export type ActivityView = {
   badge: string;
@@ -57,4 +57,21 @@ export function formatRelativeTime(date: string, now: Date): string {
   if (diff < HOUR_MS) return `${Math.floor(diff / MINUTE_MS)}m ago`;
   if (diff < DAY_MS) return `${Math.floor(diff / HOUR_MS)}h ago`;
   return `${Math.floor(diff / DAY_MS)}d ago`;
+}
+
+export const POST_MAX_LENGTH = 280;
+
+// 사용자 글과 활동을 합쳐 최신순으로 정렬한다.
+export function mergeFeed(posts: UserPost[], activities: ActivityFeed[]): FeedEntry[] {
+  const entries: FeedEntry[] = [
+    ...posts.map((post) => ({ kind: 'post' as const, post })),
+    ...activities.map((activity) => ({ kind: 'activity' as const, activity })),
+  ];
+  const time = (entry: FeedEntry) =>
+    new Date(entry.kind === 'post' ? entry.post.createdAt : entry.activity.createdAt).getTime();
+  return entries.sort((a, b) => time(b) - time(a));
+}
+
+export function feedEntryKey(entry: FeedEntry): string {
+  return entry.kind === 'post' ? `post-${entry.post.id}` : `activity-${entry.activity.id}`;
 }

@@ -15,3 +15,15 @@ export type ActivityFeed = {
   metaData: { name?: string; username?: string };
   createdAt: string;
 };
+
+// 사용자가 피드에 직접 쓴 글. 실제 API 구조는 확인하지 못해 이 앱에서 정한 타입이다.
+export type UserPost = {
+  id: string;
+  author: { username: string };
+  body: string;
+  createdAt: string;
+};
+
+// 피드 화면에 섞여 나오는 항목
+export type FeedEntry =
+  { kind: 'activity'; activity: ActivityFeed } | { kind: 'post'; post: UserPost };

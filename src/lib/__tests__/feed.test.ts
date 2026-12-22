@@ -1,5 +1,5 @@
-import { describeActivity, formatRelativeTime } from '@/lib/feed';
-import type { ActivityFeed } from '@/types/feed';
+import { describeActivity, feedEntryKey, formatRelativeTime, mergeFeed } from '@/lib/feed';
+import type { ActivityFeed, UserPost } from '@/types/feed';
 
 function makeActivity(overrides: Partial<ActivityFeed>): ActivityFeed {
   return {
@@ -54,4 +54,21 @@ describe('formatRelativeTime', () => {
   ])('%s → %s', (date, expected) => {
     expect(formatRelativeTime(date, now)).toBe(expected);
   });
+});
+
+test('mergeFeed 는 사용자 글과 활동을 최신순으로 섞는다', () => {
+  const post: UserPost = {
+    id: 'p1',
+    author: { username: 'me' },
+    body: 'hello',
+    createdAt: '2026-12-22T03:00:00.000Z',
+  };
+  const newer = makeActivity({ id: 1, createdAt: '2026-12-22T05:00:00.000Z' });
+  const older = makeActivity({ id: 2, createdAt: '2026-12-22T01:00:00.000Z' });
+
+  expect(mergeFeed([post], [older, newer]).map(feedEntryKey)).toEqual([
+    'activity-1',
+    'post-p1',
+    'activity-2',
+  ]);
 });
