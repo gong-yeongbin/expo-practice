@@ -7,7 +7,8 @@ import { Checkbox } from '@/shared/ui/checkbox';
 import { FilterChips } from '@/shared/ui/filter-chips';
 import { ThemedText } from '@/shared/ui/themed-text';
 import { Spacing } from '@/shared/theme';
-import { MOCK_BRANDS } from '@/features/brands/mock-data';
+import { useBrands } from '@/features/brands/queries';
+import { QueryStatus } from '@/shared/ui/query-status';
 import { useTheme } from '@/shared/hooks/use-theme';
 import {
   ALL,
@@ -16,9 +17,6 @@ import {
   filterBrands,
 } from '@/features/brands/utils';
 
-const CATEGORY_OPTIONS = brandCategoryOptions(MOCK_BRANDS);
-const COUNTRY_OPTIONS = brandCountryOptions(MOCK_BRANDS);
-
 export default function BrandsScreen() {
   const theme = useTheme();
   const [query, setQuery] = useState('');
@@ -26,7 +24,9 @@ export default function BrandsScreen() {
   const [category, setCategory] = useState(ALL);
   const [country, setCountry] = useState(ALL);
 
-  const brands = filterBrands(MOCK_BRANDS, { query, activeOnly, category, country });
+  const brandsQuery = useBrands();
+  const all = brandsQuery.data ?? [];
+  const brands = filterBrands(all, { query, activeOnly, category, country });
 
   return (
     <FlatList
@@ -70,14 +70,22 @@ export default function BrandsScreen() {
             <Checkbox label="Active collab" checked={activeOnly} onChange={setActiveOnly} />
           </View>
 
-          <FilterChips chips={CATEGORY_OPTIONS} selected={category} onSelect={setCategory} />
-          <FilterChips chips={COUNTRY_OPTIONS} selected={country} onSelect={setCountry} />
+          <FilterChips
+            chips={brandCategoryOptions(all)}
+            selected={category}
+            onSelect={setCategory}
+          />
+          <FilterChips chips={brandCountryOptions(all)} selected={country} onSelect={setCountry} />
         </View>
       }
       ListEmptyComponent={
-        <ThemedText style={styles.empty} themeColor="textSecondary">
-          No brands match your filters.
-        </ThemedText>
+        <QueryStatus query={brandsQuery}>
+          {() => (
+            <ThemedText style={styles.empty} themeColor="textSecondary">
+              No brands match your filters.
+            </ThemedText>
+          )}
+        </QueryStatus>
       }
     />
   );

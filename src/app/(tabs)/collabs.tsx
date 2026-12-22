@@ -7,15 +7,17 @@ import { FilterChips } from '@/shared/ui/filter-chips';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { ThemedText } from '@/shared/ui/themed-text';
 import { Spacing } from '@/shared/theme';
-import { MOCK_COLLABS } from '@/features/collabs/mock-data';
 import { useTheme } from '@/shared/hooks/use-theme';
+import { useCollabs } from '@/features/collabs/queries';
+import { QueryStatus } from '@/shared/ui/query-status';
 import { COLLAB_FILTERS, type CollabFilterKey, filterCollabs } from '@/features/collabs/utils';
 
 export default function CollabsScreen() {
   const theme = useTheme();
   const [filter, setFilter] = useState<CollabFilterKey>('all');
   const now = new Date();
-  const collabs = filterCollabs(MOCK_COLLABS, filter, now);
+  const query = useCollabs();
+  const collabs = filterCollabs(query.data ?? [], filter, now);
 
   return (
     <FlatList
@@ -39,9 +41,13 @@ export default function CollabsScreen() {
         </View>
       }
       ListEmptyComponent={
-        <ThemedText style={styles.empty} themeColor="textSecondary">
-          No collabs here yet.
-        </ThemedText>
+        <QueryStatus query={query}>
+          {() => (
+            <ThemedText style={styles.empty} themeColor="textSecondary">
+              No collabs here yet.
+            </ThemedText>
+          )}
+        </QueryStatus>
       }
     />
   );

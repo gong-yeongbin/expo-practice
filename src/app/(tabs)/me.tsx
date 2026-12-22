@@ -5,10 +5,10 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ProgressBar } from '@/shared/ui/progress-bar';
 import { ThemedText } from '@/shared/ui/themed-text';
 import { Spacing } from '@/shared/theme';
-import { MOCK_ME } from '@/features/profile/mock-data';
 import { useTheme } from '@/shared/hooks/use-theme';
 import { getCompletionPercent } from '@/features/profile/utils';
-import { useProfile } from '@/features/profile/context';
+import { useCreatorProfile, useMe } from '@/features/profile/queries';
+import { QueryStatus } from '@/shared/ui/query-status';
 
 // PWA 메뉴 중 이 앱에서 만든 화면만 둔다.
 const MENU: { label: string; href: Href }[] = [
@@ -18,8 +18,8 @@ const MENU: { label: string; href: Href }[] = [
 
 export default function MeScreen() {
   const theme = useTheme();
-  const { profile } = useProfile();
-  const percent = getCompletionPercent(profile);
+  const me = useMe();
+  const profile = useCreatorProfile();
 
   return (
     <ScrollView
@@ -27,27 +27,40 @@ export default function MeScreen() {
       contentContainerStyle={styles.content}
     >
       <View style={[styles.profileCard, { backgroundColor: theme.backgroundElement }]}>
-        <View style={styles.identity}>
-          <View style={[styles.avatar, { backgroundColor: theme.backgroundSelected }]}>
-            <ThemedText style={styles.avatarText}>{MOCK_ME.username[0].toUpperCase()}</ThemedText>
-          </View>
-          <View>
-            <ThemedText style={styles.name}>{MOCK_ME.username}</ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">
-              @{MOCK_ME.username}
-            </ThemedText>
-          </View>
-        </View>
+        <QueryStatus query={me}>
+          {({ username }) => (
+            <View style={styles.identity}>
+              <View style={[styles.avatar, { backgroundColor: theme.backgroundSelected }]}>
+                <ThemedText style={styles.avatarText}>{username[0].toUpperCase()}</ThemedText>
+              </View>
+              <View>
+                <ThemedText style={styles.name}>{username}</ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">
+                  @{username}
+                </ThemedText>
+              </View>
+            </View>
+          )}
+        </QueryStatus>
 
-        <View style={styles.completionRow}>
-          <ThemedText type="small" themeColor="textSecondary">
-            Complete your professional portfolio
-          </ThemedText>
-          <ThemedText type="smallBold" style={{ color: theme.primary }}>
-            {percent}%
-          </ThemedText>
-        </View>
-        <ProgressBar percent={percent} />
+        <QueryStatus query={profile}>
+          {(saved) => {
+            const percent = getCompletionPercent(saved);
+            return (
+              <>
+                <View style={styles.completionRow}>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    Complete your professional portfolio
+                  </ThemedText>
+                  <ThemedText type="smallBold" style={{ color: theme.primary }}>
+                    {percent}%
+                  </ThemedText>
+                </View>
+                <ProgressBar percent={percent} />
+              </>
+            );
+          }}
+        </QueryStatus>
 
         <Link href="/account/profile-setting" asChild>
           <Pressable

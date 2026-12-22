@@ -5,29 +5,28 @@ import { renderRouter } from 'expo-router/testing-library';
 
 import ProfileSettingScreen from '@/app/account/profile-setting';
 import MeScreen from '@/app/(tabs)/me';
-import { ProfileProvider } from '@/features/profile/context';
+import { resetMockProfile } from '@/features/profile/api';
+import { createQueryWrapper } from '@/shared/test/query-wrapper';
 
-function Wrapper({ children }: { children: React.ReactNode }) {
-  return <ProfileProvider>{children}</ProfileProvider>;
-}
+// 저장한 프로필이 다음 테스트로 넘어가지 않게 목 서버를 비운다.
+beforeEach(resetMockProfile);
 
 // 완성률은 체크리스트 비중(10%, 30% ...)과 글자가 겹치므로 진행 바의 값으로 확인한다.
 const expectPercent = (now: number) =>
   expect(screen.getByRole('progressbar')).toHaveAccessibilityValue({ now });
 
-const renderApp = (initialUrl: string) =>
-  renderRouter(
+// 저장된 프로필을 받아와 진행 바가 그려질 때까지 기다린다.
+async function renderApp(initialUrl: string) {
+  await renderRouter(
     {
-      _layout: () => (
-        <Wrapper>
-          <Stack />
-        </Wrapper>
-      ),
+      _layout: () => <Stack />,
       me: MeScreen,
       'account/profile-setting': ProfileSettingScreen,
     },
-    { initialUrl },
+    { initialUrl, wrapper: createQueryWrapper() },
   );
+  await screen.findByRole('progressbar');
+}
 
 test('입력하면 완성률이 바로 오르고, Save 전에는 Reset 으로 되돌릴 수 있다', async () => {
   await renderApp('/account/profile-setting');
@@ -81,7 +80,8 @@ test('Save 하면 Me 화면의 완성률에 반영되고, 핸들 앞 @ 는 떼�
 
   await fireEvent.changeText(screen.getByLabelText('Instagram handle'), '@seoul.eats');
   await fireEvent.press(screen.getByRole('button', { name: 'Save' }));
-  expect(screen.getByLabelText('Instagram handle')).toHaveDisplayValue('seoul.eats');
+  // 저장 응답이 오면 입력창이 서버가 돌려준 값으로 바뀐다.
+  expect(await screen.findByDisplayValue('seoul.eats')).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
 
   await act(async () => {

@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/shared/layout/animated-icon';
-import { ProfileProvider } from '@/features/profile/context';
+import { QueryProvider } from '@/shared/api/query-provider';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -12,10 +12,10 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <ProfileProvider>
+      <QueryProvider>
         <AnimatedSplashOverlay />
         <Stack screenOptions={{ headerShown: false }} />
-      </ProfileProvider>
+      </QueryProvider>
     </ThemeProvider>
   );
 }

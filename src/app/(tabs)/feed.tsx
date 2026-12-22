@@ -1,35 +1,23 @@
-import { useState } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 
 import { FeedItem } from '@/features/feed/components/feed-item';
 import { PostComposer } from '@/features/feed/components/post-composer';
 import { PostItem } from '@/features/feed/components/post-item';
 import { Spacing } from '@/shared/theme';
-import { MOCK_FEED } from '@/features/feed/mock-data';
-import { MOCK_ME } from '@/features/profile/mock-data';
+import { useActivities, useCreatePost, usePosts } from '@/features/feed/queries';
+import { useMe } from '@/features/profile/queries';
+import { QueryStatus } from '@/shared/ui/query-status';
 import { useTheme } from '@/shared/hooks/use-theme';
 import { feedEntryKey, mergeFeed } from '@/features/feed/utils';
-import type { UserPost } from '@/features/feed/types';
 
 export default function FeedScreen() {
   const theme = useTheme();
-  // 쓴 글은 서버 없이 화면 상태에만 둔다.
-  const [posts, setPosts] = useState<UserPost[]>([]);
+  const me = useMe();
+  const activities = useActivities();
+  const posts = usePosts();
+  const createPost = useCreatePost();
   const now = new Date();
-  const entries = mergeFeed(posts, MOCK_FEED);
-
-  const addPost = (body: string) => {
-    const createdAt = new Date();
-    setPosts((current) => [
-      {
-        id: String(createdAt.getTime()),
-        author: { username: MOCK_ME.username },
-        body,
-        createdAt: createdAt.toISOString(),
-      },
-      ...current,
-    ]);
-  };
+  const entries = mergeFeed(posts.data ?? [], activities.data ?? []);
 
   return (
     <FlatList
@@ -38,7 +26,12 @@ export default function FeedScreen() {
       keyboardShouldPersistTaps="handled"
       data={entries}
       keyExtractor={feedEntryKey}
-      ListHeaderComponent={<PostComposer username={MOCK_ME.username} onPost={addPost} />}
+      ListHeaderComponent={
+        me.data ? (
+          <PostComposer username={me.data.username} onPost={(body) => createPost.mutate(body)} />
+        ) : undefined
+      }
+      ListEmptyComponent={<QueryStatus query={activities}>{() => null}</QueryStatus>}
       renderItem={({ item }) =>
         item.kind === 'post' ? (
           <PostItem post={item.post} now={now} />
